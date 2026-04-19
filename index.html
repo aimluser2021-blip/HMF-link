@@ -12,9 +12,15 @@
 <body>
   <div class="page-shell">
     <header class="hero">
-      <div>
-        <p class="eyebrow">Billing and Menu Manager</p>
-        <h1>FreshMart detergent store website</h1>
+      <div class="hero-brand">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="hmf-logo.png" alt="HMF Chemical Enterprises logo">
+          <div>
+            <p class="eyebrow">Billing and Menu Manager</p>
+            <p class="brand-name">HMF Chemical Enterprises</p>
+          </div>
+        </div>
+        <h1>HMF Chemical Enterprises billing website</h1>
         <p class="hero-copy">
           Manage products, add items directly to the cart, print bills, show a payment QR, and track monthly sales in one place.
         </p>
@@ -167,7 +173,13 @@
 
   <template id="printTemplate">
     <div class="print-sheet">
-      <h1>FreshMart Bill</h1>
+      <div class="print-brand">
+        <img src="hmf-logo.png" alt="HMF Chemical Enterprises logo">
+        <div>
+          <h1>HMF Chemical Enterprises Bill</h1>
+          <p>Detergent and cleaning products</p>
+        </div>
+      </div>
       <p id="printDate"></p>
       <table class="print-table">
         <thead>

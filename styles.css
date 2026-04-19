@@ -53,6 +53,31 @@ textarea {
   margin-bottom: 24px;
 }
 
+.hero-brand {
+  display: grid;
+  gap: 8px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-logo {
+  width: 120px;
+  height: auto;
+  filter: drop-shadow(0 14px 24px rgba(16, 79, 156, 0.18));
+}
+
+.brand-name {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
 .eyebrow,
 .section-label {
   margin: 0 0 8px;
@@ -443,6 +468,21 @@ th {
   margin-top: 0;
 }
 
+.print-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.print-brand img {
+  width: 110px;
+  height: auto;
+}
+
+.print-brand p {
+  margin: 6px 0 0;
+}
+
 .print-table {
   width: 100%;
   border-collapse: collapse;
@@ -478,6 +518,11 @@ th {
   .hero {
     flex-direction: column;
     align-items: start;
+  }
+
+  .brand-lockup {
+    align-items: start;
+    flex-direction: column;
   }
 
   .hero-summary,

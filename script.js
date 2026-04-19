@@ -1,9 +1,9 @@
 const MENU_KEY = "freshmart-menu";
 const SALES_KEY = "freshmart-sales";
 const SETTINGS = {
-  businessName: "FreshMart",
-  upiId: "freshmart@upi",
-  payeeName: "FreshMart Store",
+  businessName: "HMF Chemical Enterprises",
+  upiId: "hmfchemical@upi",
+  payeeName: "HMF Chemical Enterprises",
   taxRate: 0.05
 };
 
