@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshMart Billing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Billing and Menu Manager</p>
+        <h1>FreshMart detergent store website</h1>
+        <p class="hero-copy">
+          Manage products, add items directly to the cart, print bills, show a payment QR, and track monthly sales in one place.
+        </p>
+      </div>
+      <div class="hero-summary">
+        <div class="summary-card">
+          <span>Items in menu</span>
+          <strong id="menuCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>Orders this month</span>
+          <strong id="monthlyOrders">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>Monthly revenue</span>
+          <strong id="monthlyRevenue">Rs 0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel panel-wide">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Menu</p>
+            <h2>Products</h2>
+          </div>
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="Search menu items">
+            <button id="resetMenuBtn" class="ghost-btn" type="button">Reset sample menu</button>
+          </div>
+        </div>
+        <div id="menuGrid" class="menu-grid"></div>
+      </section>
+
+      <aside class="panel bill-panel">
+        <div class="section-head compact">
+          <div>
+            <p class="section-label">Billing</p>
+            <h2>Current cart</h2>
+          </div>
+          <button id="clearCartBtn" class="ghost-btn danger" type="button">Clear cart</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="bill-card">
+          <div class="bill-row">
+            <span>Subtotal</span>
+            <strong id="subtotalAmount">Rs 0</strong>
+          </div>
+          <div class="bill-row">
+            <span>GST (5%)</span>
+            <strong id="taxAmount">Rs 0</strong>
+          </div>
+          <div class="bill-row total">
+            <span>Total</span>
+            <strong id="totalAmount">Rs 0</strong>
+          </div>
+          <div class="bill-actions">
+            <button id="payNowBtn" class="primary-btn" type="button">Pay now</button>
+            <button id="printBillBtn" class="secondary-btn" type="button">Print bill</button>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div class="section-head compact">
+            <div>
+              <p class="section-label">Payment</p>
+              <h2>QR code</h2>
+            </div>
+          </div>
+          <img id="qrImage" alt="Payment QR code">
+          <p id="upiText" class="upi-text"></p>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Manage menu</p>
+            <h2>Add or edit product</h2>
+          </div>
+        </div>
+        <form id="menuForm" class="menu-form">
+          <input id="itemId" type="hidden">
+          <label>
+            Item name
+            <input id="itemName" type="text" placeholder="Detergent powder" required>
+          </label>
+          <label>
+            Price
+            <input id="itemPrice" type="number" min="1" step="1" placeholder="120" required>
+          </label>
+          <label>
+            Category
+            <input id="itemCategory" type="text" placeholder="Cleaning essentials" required>
+          </label>
+          <label>
+            Image URL
+            <input id="itemImage" type="url" placeholder="https://example.com/image.jpg">
+          </label>
+          <label>
+            Description
+            <textarea id="itemDescription" rows="3" placeholder="Short product detail"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Save item</button>
+            <button id="cancelEditBtn" class="ghost-btn" type="button">Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Sales</p>
+            <h2>Monthly sales report</h2>
+          </div>
+        </div>
+        <div class="report-grid">
+          <div class="report-card">
+            <span>Total orders</span>
+            <strong id="reportOrders">0</strong>
+          </div>
+          <div class="report-card">
+            <span>Total revenue</span>
+            <strong id="reportRevenue">Rs 0</strong>
+          </div>
+          <div class="report-card">
+            <span>Average order</span>
+            <strong id="reportAverage">Rs 0</strong>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="printTemplate">
+    <div class="print-sheet">
+      <h1>FreshMart Bill</h1>
+      <p id="printDate"></p>
+      <table class="print-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody id="printItems"></tbody>
+      </table>
+      <div class="print-total">
+        <p id="printSubtotal"></p>
+        <p id="printTax"></p>
+        <strong id="printGrandTotal"></strong>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
